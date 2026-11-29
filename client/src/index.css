@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties (Design Tokens) ─────────────────────────────────── */
+:root {
+  --brand-50: #f0f4ff;
+  --brand-100: #e0eaff;
+  --brand-200: #c7d7fe;
+  --brand-300: #a5bbfc;
+  --brand-400: #8193f9;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+  --brand-950: #1e1b4b;
+
+  --accent-400: #a78bfa;
+  --accent-500: #8b5cf6;
+  --accent-600: #7c3aed;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Base Resets ────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── Dark Mode Default ─────────────────────────────────────────────────────── */
+.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+.light body {
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────────────── */
+@layer components {
+  /* Glass card */
+  .glass-card {
+    @apply rounded-xl border backdrop-blur-xl;
+  }
+  .dark .glass-card {
+    @apply bg-slate-800/60 border-slate-700/50;
+  }
+  .light .glass-card {
+    @apply bg-white/80 border-slate-200;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-400 to-accent-400;
+  }
+
+  /* Glow button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg font-semibold text-sm
+           bg-gradient-to-r from-brand-500 to-brand-600
+           text-white shadow-lg shadow-brand-500/25
+           hover:shadow-brand-500/40 hover:from-brand-400 hover:to-brand-500
+           active:scale-[0.98]
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg font-semibold text-sm
+           transition-all duration-200
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .dark .btn-secondary {
+    @apply bg-slate-700 text-slate-200 hover:bg-slate-600 border border-slate-600;
+  }
+  .light .btn-secondary {
+    @apply bg-white text-slate-700 hover:bg-slate-50 border border-slate-300;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 rounded-lg font-medium text-sm
+           transition-all duration-200;
+  }
+  .dark .btn-ghost {
+    @apply text-slate-400 hover:text-slate-200 hover:bg-slate-700/50;
+  }
+  .light .btn-ghost {
+    @apply text-slate-500 hover:text-slate-700 hover:bg-slate-100;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 py-2.5 rounded-lg font-semibold text-sm
+           bg-danger-500 text-white hover:bg-danger-600
+           active:scale-[0.98] transition-all duration-200;
+  }
+
+  /* Score badge colours */
+  .score-excellent { @apply text-emerald-400; }
+  .score-good { @apply text-green-400; }
+  .score-average { @apply text-amber-400; }
+  .score-poor { @apply text-red-400; }
+
+  /* Input base */
+  .input-base {
+    @apply w-full rounded-lg px-4 py-2.5 text-sm font-medium
+           outline-none transition-all duration-200
+           focus:ring-2 focus:ring-brand-500/50;
+  }
+  .dark .input-base {
+    @apply bg-slate-800 border border-slate-600 text-slate-200
+           placeholder:text-slate-500;
+  }
+  .light .input-base {
+    @apply bg-white border border-slate-300 text-slate-800
+           placeholder:text-slate-400;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply text-xl font-bold tracking-tight;
+  }
+  .dark .section-title {
+    @apply text-slate-100;
+  }
+  .light .section-title {
+    @apply text-slate-900;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300
+           hover:-translate-y-1 hover:shadow-xl;
+  }
+  .dark .card-hover {
+    @apply hover:shadow-brand-500/10;
+  }
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(100, 116, 139, 0.1) 25%,
+    rgba(100, 116, 139, 0.2) 50%,
+    rgba(100, 116, 139, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ─── Page transition ────────────────────────────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+}

@@ -1,0 +1,50 @@
+# render.yaml — Render Blueprint for CareerFit AI
+# Single Web Service: builds React client + runs Express API
+# Docs: https://docs.render.com/blueprint-spec
+
+services:
+  - type: web
+    name: careerfit-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install && cd client && npm install && npm run build && cd ../server && npm install
+    startCommand: cd server && node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: MONGO_URI
+        sync: false           # You'll set this manually in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true   # Render auto-generates a secure random value
+      - key: JWT_EXPIRES_IN
+        value: "7d"
+      - key: JWT_COOKIE_EXPIRES_IN
+        value: "7"
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash,gemini-2.5-pro
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o
+      - key: AI_MAX_RETRIES
+        value: "2"
+      - key: MAX_FILE_SIZE_MB
+        value: "5"
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: CLIENT_URL
+        value: ""             # Not needed — same domain in single deploy
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "900000"
+      - key: RATE_LIMIT_MAX
+        value: "100"
+      - key: AI_RATE_LIMIT_MAX
+        value: "100"
