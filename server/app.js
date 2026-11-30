@@ -27,6 +27,9 @@ const generatedResumeRoutes = require('./routes/generatedResumeRoutes');
 
 const app = express();
 
+// Trust Render / reverse proxy so express-rate-limit reads real client IP
+app.set('trust proxy', 1);
+
 // ─── Security Middleware ───────────────────────────────────────────────────────
 app.use(
   helmet({
